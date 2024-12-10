@@ -1,15 +1,16 @@
 #ifndef STUDENTS
 #define STUDENTS
-#define MaxSize 50
+#define MaxSize 500
 
 
 struct Student{
-    char* id;
-    char* name;
-    char* gender;
-    char* grade;
-    char* major;
-    char* Class;
+    char academy[50];
+    char id[50];
+    char name[50];
+    char gender[50];
+    char grade[50];
+    char major[50];
+    char Class[50];
 };
 
 struct StudentSqlist{
@@ -26,5 +27,7 @@ bool GetElem(StudentSqlist *L,int i,Student &e);
 int LocateElem(StudentSqlist *&L,Student e);
 bool ListInsert(StudentSqlist *&L,int i,Student e);
 bool ListDelete(StudentSqlist *&L,int i ,Student &e);
+bool searchStudentById(StudentSqlist *L,char id,Student &student);
+void showStudentInfo(Student student);
 
 #endif //STUDENTS

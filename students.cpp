@@ -1,5 +1,7 @@
 #include "students.h"
 #include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
 
 void InitList(StudentSqlist *&L  )
 {
@@ -21,9 +23,17 @@ void InitList(StudentSqlist *&L  )
  }
  void DispList(StudentSqlist *L)
 {
-        for(int i = 0;i<L->length;i++)
-            printf("%c",L->data[i]);
+    for(int i = 0;i<L->length;i++){
+        printf("%s  ",L->data[i].academy);
+        printf("%s  ",L->data[i].id);
+        printf("%s  ",L->data[i].name);
+        printf("%s  ",L->data[i].gender);
+        printf("%s  ",L->data[i].grade);
+        printf("%s  ",L->data[i].major);
+        printf("%s  ",L->data[i].Class);
         printf("\n");
+    }  
+    
 }
  bool GetElem(StudentSqlist *L,int i,Student &e)
  {
@@ -66,5 +76,26 @@ bool ListDelete(StudentSqlist *&L,int i ,Student &e)
         L->data[j]=L->data[j+1];
     L->length--;
     return true;
+}
+
+// 根据学号查询学生
+bool searchStudentById(StudentSqlist *L,const char *id,Student &student){
+    for (int i = 0; i < L->length; i++) {
+        if (strcmp(L->data[i].id, id) == 0) {
+            student = L->data[i];
+            return true;
+        }
+    }
+    return false;
+}
+
+// 显示学生所有信息
+void showStudentInfo(Student student){
+    printf("%s  ",student.academy);
+    printf("%s  ",student.id);
+    printf("%s  ",student.name);
+    printf("%s  ",student.gender);
+    printf("%s  ",student.grade);
+    printf("%s  ",student.major);
 }
 

@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include "students.h"
 #include "students.cpp"
+#include <string.h>
 
 
 int main(){
@@ -11,7 +12,7 @@ int main(){
     printf("3.输入3以显示所有学生信息\n");
 
     // 包含学生信息文件的路径
-    char filepath[50] = "D:\\HYH\\Desktop\\DataStruct\\students.txt";
+    char filepath[100] = "D:\\Code\\cpp\\DataStruct\\StudentsManagement\\students.txt";
 
     int choice;
     scanf("%d",&choice);
@@ -25,9 +26,55 @@ int main(){
     FILE* file = fopen(filepath,"r");
     char arr[1024];
     char* str;
+    char* token;
     int i = 1;
     while((str = fgets(arr,1024,file)) != NULL){
+    
         Student student;
+         
+        // 使用strtok将字符串分开
+        token=strtok(arr,",");
+        if(token!=NULL){
+            strncpy(student.academy,token,18);
+            student.academy[18]='\0';
+        }
+
+        token=strtok(NULL,",");
+        if(token!=NULL){
+            strncpy(student.id,token,9);
+            student.id[9]='\0';
+        }
+
+        token=strtok(NULL,",");
+        if(token!=NULL){
+            strncpy(student.name,token,12);
+            student.name[12]='\0';
+        }
+
+        token=strtok(NULL,",");
+        if(token!=NULL){
+            strncpy(student.gender,token,3);
+            student.gender[3]='\0';
+        }
+
+        token=strtok(NULL,",");
+        if(token!=NULL){
+            strncpy(student.grade,token,4);
+            student.grade[4]='\0';
+        }
+
+        token=strtok(NULL,",");
+        if(token!=NULL){
+            strncpy(student.major,token,9);
+            student.major[9]='\0';
+        }
+
+        token=strtok(NULL,",");
+        if(token!=NULL){
+            strncpy(student.Class,token,6);
+            student.Class[6]='\0';
+        }
+        // 调用函数插入顺序表
         ListInsert(studentSqlist,i,student);
         i++;
     }
@@ -49,6 +96,15 @@ int main(){
                 char id[20];
                 scanf("%s",id);
                 printf("你输入的学号是:%s\n",id);
+                Student student;
+                bool result;
+                result = searchStudentById(studentSqlist,id,student);
+                if(result){
+                    printf("找到该学生:\n");
+                    showStudentInfo(student);
+                }else{
+                    printf("没有找到该学生\n");
+                }
 
                 break;
             }
@@ -94,19 +150,10 @@ int main(){
 
         //显示所有学生信息模块
         case(3):{
-            printf("显示所有学生信息\n");
-            FILE* file = fopen(filepath,"r");
-
-            char arr[1024];
-            char* str;
-            printf("学院\t\t学号\t\t姓名\t    性别    年级\t专业\t班级\n");
-            while((str = fgets(arr,1024,file)) != NULL){
-                printf("%s",str);
-            }
-
-            fclose(file);
+           DispList(studentSqlist);
         }
     }
-
+    fclose(file);
+    return 0;
 
 }
