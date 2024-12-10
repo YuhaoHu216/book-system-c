@@ -10,25 +10,31 @@ int main(){
     printf("2.输入2以修改学生信息\n");
     printf("3.输入3以显示所有学生信息\n");
 
+    // 包含学生信息文件的路径
+    char filepath[50] = "D:\\HYH\\Desktop\\DataStruct\\students.txt";
+
     int choice;
     scanf("%d",&choice);
     // printf("%d",choice);
+    // 创建学生顺序表
     StudentSqlist *studentSqlist;
-    FILE* file = fopen("D:/Code/cpp/DataStruct/StudentsManagement/students.txt","r");
+    // 初始化学生顺序表
+    InitList(studentSqlist);
+
+    // 将文件里的学生信息存到顺序表中
+    FILE* file = fopen(filepath,"r");
     char arr[1024];
     char* str;
-    int i = 0;
+    int i = 1;
     while((str = fgets(arr,1024,file)) != NULL){
         Student student;
-
         ListInsert(studentSqlist,i,student);
         i++;
     }
     
 
+    // 具体的操作 
     switch(choice){
-
-
         //查询学生模块
         case(1):{
             // printf("你选择了1\n");
@@ -89,7 +95,7 @@ int main(){
         //显示所有学生信息模块
         case(3):{
             printf("显示所有学生信息\n");
-            FILE* file = fopen("D:/Code/cpp/DataStruct/StudentsManagement/students.txt","r");
+            FILE* file = fopen(filepath,"r");
 
             char arr[1024];
             char* str;
