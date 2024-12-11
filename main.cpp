@@ -2,20 +2,16 @@
 #include "students.h"
 #include "students.cpp"
 #include <string.h>
+#include <locale.h>
 
 
 int main(){
-    printf("-----------------------------------------欢迎来到川农学生管理系统-----------------------------------------\n");
-    printf("请选择你想要的操作\n");
-    printf("1.输入1以查询学生\n");
-    printf("2.输入2以修改学生信息\n");
-    printf("3.输入3以显示所有学生信息\n");
 
-    // 包含学生信息文件的路径
-    char filepath[100] = "D:\\Code\\cpp\\DataStruct\\StudentsManagement\\students.txt";
+    setlocale(LC_ALL,"zh-cn.UTF-8");
+     // 包含学生信息文件的路径
+    // char filepath[100] = "D:\\Code\\cpp\\DataStruct\\StudentsManagement\\students.txt";
+    char filepath[100] = "D:\\HYH\\Desktop\\DataStruct\\students.txt";
 
-    int choice;
-    scanf("%d",&choice);
     // printf("%d",choice);
     // 创建学生顺序表
     StudentSqlist *studentSqlist;
@@ -24,10 +20,25 @@ int main(){
 
     // 将文件里的学生信息存到顺序表中
     FILE* file = fopen(filepath,"r");
+    if(file == NULL){
+        printf("文件打开失败\n");
+        return 0;
+    }
     char arr[1024];
     char* str;
     char* token;
     int i = 1;
+
+    printf("-----------------------------------------欢迎来到川农学生管理系统-----------------------------------------\n");
+    printf("请选择你想要的操作\n");
+    printf("1.输入1以查询学生\n");
+    printf("2.输入2以修改学生信息\n");
+    printf("3.输入3以显示所有学生信息\n");
+
+    int choice;
+    scanf("%d",&choice);
+
+   // 开始读取学生信息并插入到顺序表中
     while((str = fgets(arr,1024,file)) != NULL){
     
         Student student;
@@ -98,7 +109,8 @@ int main(){
                 printf("你输入的学号是:%s\n",id);
                 Student student;
                 bool result;
-                result = searchStudentById(studentSqlist,id,student);
+                int index;
+                result = searchStudentById(studentSqlist,id,student,index);
                 if(result){
                     printf("找到该学生:\n");
                     showStudentInfo(student);
@@ -110,6 +122,21 @@ int main(){
             }
             case(2):{
                 printf("你选择姓名查询\n");
+                printf("请输入姓名:\n");
+                char name[20];
+                fgets(name,20,stdin);
+                name[strcspn(name, "\n")] = '\0';
+                printf("你输入的姓名是:%s\n",name);
+                Student student;
+                bool result;
+                int index;
+                result = searchStudentById(studentSqlist,name,student,index);
+                if(result){
+                    printf("找到该学生:\n");
+                    showStudentInfo(student);
+                }else{
+                    printf("没有找到该学生\n");
+                }
                 break;
             }
                 
@@ -134,6 +161,89 @@ int main(){
             switch (choice2){
             case(1):{
                 printf("你选择修改单个学生\n");
+                printf("输入你想修改学生的学号\n");
+                char id[20];
+                scanf("%s",id);
+                Student student;
+                bool result;
+                int index;
+                //  查询学生结果
+                result = searchStudentById(studentSqlist,id,student,index);
+                if(result){
+                    printf("找到该学生:\n");
+                    showStudentInfo(student);
+                    printf("\n");
+                    printf("输入你想修改的学生信息:\n");
+                    printf("输入1以修改学院\n");
+                    printf("输入2以修改姓名:\n");
+                    printf("输入3以修改性别:\n");
+                    printf("输入4以修改年级:\n");
+                    printf("输入5以修改专业:\n");
+                    printf("输入6以修改班级:\n");
+                    int choice3;
+                    scanf("%d",&choice3);
+                    switch (choice3){
+                    case(1):{
+                        printf("输入你想修改的学院:\n");
+                        char academy[20];
+                        scanf("%s",academy);
+                        modifyStudentAcademy(student,academy);
+                        studentSqlist->data[index]=student;
+                        break;
+                    }
+
+                    case(2):{
+                        printf("输入你想修改的姓名:\n");
+                        char name[20];
+                        scanf("%s",name);
+                        modifyStudentName(student,name);
+                        studentSqlist->data[index]=student;
+                        break;
+                    }
+
+                    case(3):{
+                        printf("输入你想修改的性别:\n");
+                        char gender[20];
+                        scanf("%s",gender);
+                        modifyStudentGender(student,gender);
+                        studentSqlist->data[index]=student;
+                        break;
+                    }
+
+                    case(4):{
+                        printf("输入你想修改的年级:\n");
+                        char grade[20];
+                        scanf("%s",grade);
+                        modifyStudentGrade(student,grade);
+                        studentSqlist->data[index]=student;
+                        break;
+                    }
+
+                    case(5):{
+                        printf("输入你想修改的专业:\n");
+                        char major[20];
+                        scanf("%s",major);
+                        modifyStudentMajor(student,major);
+                        break;
+                    }
+
+                    case(6):{
+                        printf("输入你想修改的班级:\n");
+                        char Class[20];
+                        scanf("%s",Class);
+                        modifyStudentClass(student,Class);
+                        studentSqlist->data[index]=student;
+                        break;
+                    }
+
+                    default:
+                        break;
+                    }
+                }else{
+                    printf("没有找到该学生\n");
+                    return 0;
+                }
+                
                 break;
             }
             case(2):{
@@ -153,7 +263,11 @@ int main(){
            DispList(studentSqlist);
         }
     }
+    //最后将修改的结果写入文件
+    FILE* file2 = fopen("D:\\HYH\\Desktop\\DataStruct\\students2.txt","w");
+    writeStudentInfoIntoFile(studentSqlist,file2);
     fclose(file);
+    fclose(file2);
     return 0;
 
 }

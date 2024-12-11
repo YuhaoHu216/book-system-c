@@ -24,13 +24,13 @@ void InitList(StudentSqlist *&L  )
  void DispList(StudentSqlist *L)
 {
     for(int i = 0;i<L->length;i++){
-        printf("%s  ",L->data[i].academy);
-        printf("%s  ",L->data[i].id);
-        printf("%s  ",L->data[i].name);
-        printf("%s  ",L->data[i].gender);
-        printf("%s  ",L->data[i].grade);
-        printf("%s  ",L->data[i].major);
-        printf("%s  ",L->data[i].Class);
+        printf("%s\t",L->data[i].academy);
+        printf("%s\t",L->data[i].id);
+        printf("%s\t",L->data[i].name);
+        printf("%s\t",L->data[i].gender);
+        printf("%s\t",L->data[i].grade);
+        printf("%s\t",L->data[i].major);
+        printf("%s\t",L->data[i].Class);
         printf("\n");
     }  
     
@@ -79,10 +79,20 @@ bool ListDelete(StudentSqlist *&L,int i ,Student &e)
 }
 
 // 根据学号查询学生
-bool searchStudentById(StudentSqlist *L,const char *id,Student &student){
-    for (int i = 0; i < L->length; i++) {
-        if (strcmp(L->data[i].id, id) == 0) {
-            student = L->data[i];
+bool searchStudentById(StudentSqlist *L,const char *id,Student &student,int &index){
+    for(int i = 0;i < L->length;i++){
+        if(strcmp(L->data[i].id,id)==0){
+            student=L->data[i];
+            index=i;
+            return true;
+        }
+    }
+    return false;
+}// 根据姓名查询学生
+bool searchStudentByName(StudentSqlist *L,const char *name,Student &student){
+    for(int i = 0;i < L->length;i++){
+        if(strcmp(L->data[i].name,name)==0){
+            student=L->data[i];
             return true;
         }
     }
@@ -92,10 +102,59 @@ bool searchStudentById(StudentSqlist *L,const char *id,Student &student){
 // 显示学生所有信息
 void showStudentInfo(Student student){
     printf("%s  ",student.academy);
-    printf("%s  ",student.id);
     printf("%s  ",student.name);
     printf("%s  ",student.gender);
+    printf("%s  ",student.id);
     printf("%s  ",student.grade);
     printf("%s  ",student.major);
+    printf("%s  ",student.Class);
 }
 
+// 修改学生学院信息
+void modifyStudentAcademy(Student &student,char *academy){
+    strcpy(student.academy,academy);
+    printf("修改成功\n");
+}
+
+// 修改学生姓名信息
+void modifyStudentName(Student &student,char *name){
+    strcpy(student.name,name);
+    printf("修改成功\n");
+}
+
+//修改学生性别信息
+void modifyStudentGender(Student &student,char *gender){
+    strcpy(student.gender,gender);
+    printf("修改成功\n");
+}
+
+//修改学生年级信息
+void modifyStudentGrade(Student &student,char *grade){
+    strcpy(student.grade,grade);
+    printf("修改成功\n");
+}
+
+//修改学生专业信息
+void modifyStudentMajor(Student &student,char *major){
+    strcpy(student.major,major);
+    printf("修改成功\n");
+}
+
+// 修改学生班级信息
+void modifyStudentClass(Student &student,char *Class){
+    strcpy(student.Class,Class);
+    printf("修改成功\n");
+}
+
+// 将修改的信息写入文件
+void writeStudentInfoIntoFile(StudentSqlist *L,FILE *file){
+    for(int i = 0;i < L->length;i++){
+        fputs(L->data[i].academy,file);fputc(',',file);
+        fputs(L->data[i].id,file);fputc(',',file);
+        fputs(L->data[i].name,file);fputc(',',file);
+        fputs(L->data[i].gender,file);fputc(',',file);
+        fputs(L->data[i].grade,file);fputc(',',file);
+        fputs(L->data[i].major,file);fputc(',',file);
+        fputs(L->data[i].Class,file);fputc('\n',file);
+    }
+}
