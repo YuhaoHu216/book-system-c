@@ -7,7 +7,7 @@
 
 int main(){
 
-    setlocale(LC_ALL,"zh-cn.UTF-8");
+    
      // 包含学生信息文件的路径
     // char filepath[100] = "D:\\Code\\cpp\\DataStruct\\StudentsManagement\\students.txt";
     char filepath[100] = "D:\\HYH\\Desktop\\DataStruct\\students.txt";
@@ -248,6 +248,35 @@ int main(){
             }
             case(2):{
                 printf("你选择批量修改\n");
+                printf("输入1以批量修改专业\n");
+                printf("输入2以批量修改班级\n");
+                int choice4;
+                scanf("%d",&choice4);
+                switch(choice4){
+                    case(1):{
+                        printf("输入你想修改的专业:\n");
+                        char major[20];
+                        scanf("%s",major);
+                        printf("你想修改的专业是:%s\n",major);
+                        printf("输入你想修改成的专业:\n");
+                        char newMajor[20];
+                        scanf("%s",newMajor);
+                        batchModifyStudentMajor(studentSqlist,major,newMajor);
+                        break;
+                    }
+
+                    case(2):{
+                        printf("输入你想修改的班级:\n");
+                        char Class[20];
+                        scanf("%s",Class);
+                        printf("你想修改的班级是:%s\n",Class);
+                        printf("输入你想修改成的班级:\n");
+                        char newClass[20];
+                        scanf("%s",newClass);
+                        batchModifyStudentClass(studentSqlist,Class,newClass);
+                        break;
+                    }
+                }
                 break;
             }
                 
@@ -266,6 +295,7 @@ int main(){
     //最后将修改的结果写入文件
     FILE* file2 = fopen("D:\\HYH\\Desktop\\DataStruct\\students2.txt","w");
     writeStudentInfoIntoFile(studentSqlist,file2);
+    DestroyList(studentSqlist);
     fclose(file);
     fclose(file2);
     return 0;

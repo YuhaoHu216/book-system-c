@@ -158,3 +158,21 @@ void writeStudentInfoIntoFile(StudentSqlist *L,FILE *file){
         fputs(L->data[i].Class,file);fputc('\n',file);
     }
 }
+
+// 批量修改学生专业的函数
+void batchModifyStudentMajor(StudentSqlist *L,char *oldMajor,char *newMajor){
+    for(int i = 0;i < L->length;i++){
+        if(strcmp(L->data[i].major,oldMajor)==0){
+            strcpy(L->data[i].major,newMajor);
+        }
+    }
+}
+
+// 批量修改学生班级的函数
+void batchModifyStudentClass(StudentSqlist *L,char *oldClass,char *newClass){
+    for(int i = 0;i < L->length;i++){
+        if(strcmp(L->data[i].Class,oldClass)==0){
+            strcpy(L->data[i].Class,newClass);
+        }
+    }
+}
