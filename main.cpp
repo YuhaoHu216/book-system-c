@@ -7,21 +7,21 @@
 
 int main(){
 
-    
-     // åŒ…å«å­¦ç”Ÿä¿¡æ¯æ–‡ä»¶çš„è·¯å¾„
-    // char filepath[100] = "D:\\Code\\cpp\\DataStruct\\StudentsManagement\\students.txt";
-    char filepath[100] = "D:\\HYH\\Desktop\\DataStruct\\students.txt";
+    // system("chcp 936");
+     // °üº¬Ñ§ÉúĞÅÏ¢ÎÄ¼şµÄÂ·¾¶
+    char filepath[100] = "D:\\Code\\cpp\\DataStruct\\StudentsManagement\\students.txt";
+    // char filepath[100] = "D:\\HYH\\Desktop\\DataStruct\\students.txt";
 
     // printf("%d",choice);
-    // åˆ›å»ºå­¦ç”Ÿé¡ºåºè¡¨
+    // ´´½¨Ñ§ÉúË³Ğò±í
     StudentSqlist *studentSqlist;
-    // åˆå§‹åŒ–å­¦ç”Ÿé¡ºåºè¡¨
+    // ³õÊ¼»¯Ñ§ÉúË³Ğò±í
     InitList(studentSqlist);
 
-    // å°†æ–‡ä»¶é‡Œçš„å­¦ç”Ÿä¿¡æ¯å­˜åˆ°é¡ºåºè¡¨ä¸­
+    // ½«ÎÄ¼şÀïµÄÑ§ÉúĞÅÏ¢´æµ½Ë³Ğò±íÖĞ
     FILE* file = fopen(filepath,"r");
     if(file == NULL){
-        printf("æ–‡ä»¶æ‰“å¼€å¤±è´¥\n");
+        printf("ÎÄ¼ş´ò¿ªÊ§°Ü\n");
         return 0;
     }
     char arr[1024];
@@ -29,21 +29,21 @@ int main(){
     char* token;
     int i = 1;
 
-    printf("-----------------------------------------æ¬¢è¿æ¥åˆ°å·å†œå­¦ç”Ÿç®¡ç†ç³»ç»Ÿ-----------------------------------------\n");
-    printf("è¯·é€‰æ‹©ä½ æƒ³è¦çš„æ“ä½œ\n");
-    printf("1.è¾“å…¥1ä»¥æŸ¥è¯¢å­¦ç”Ÿ\n");
-    printf("2.è¾“å…¥2ä»¥ä¿®æ”¹å­¦ç”Ÿä¿¡æ¯\n");
-    printf("3.è¾“å…¥3ä»¥æ˜¾ç¤ºæ‰€æœ‰å­¦ç”Ÿä¿¡æ¯\n");
+    printf("-----------------------------------------»¶Ó­À´µ½´¨Å©Ñ§Éú¹ÜÀíÏµÍ³-----------------------------------------\n");
+    printf("ÇëÑ¡ÔñÄãÏëÒªµÄ²Ù×÷\n");
+    printf("1.ÊäÈë1ÒÔ²éÑ¯Ñ§Éú\n");
+    printf("2.ÊäÈë2ÒÔĞŞ¸ÄÑ§ÉúĞÅÏ¢\n");
+    printf("3.ÊäÈë3ÒÔÏÔÊ¾ËùÓĞÑ§ÉúĞÅÏ¢\n");
 
     int choice;
     scanf("%d",&choice);
 
-   // å¼€å§‹è¯»å–å­¦ç”Ÿä¿¡æ¯å¹¶æ’å…¥åˆ°é¡ºåºè¡¨ä¸­
+   // ¿ªÊ¼¶ÁÈ¡Ñ§ÉúĞÅÏ¢²¢²åÈëµ½Ë³Ğò±íÖĞ
     while((str = fgets(arr,1024,file)) != NULL){
     
         Student student;
          
-        // ä½¿ç”¨strtokå°†å­—ç¬¦ä¸²åˆ†å¼€
+        // Ê¹ÓÃstrtok½«×Ö·û´®·Ö¿ª
         token=strtok(arr,",");
         if(token!=NULL){
             strncpy(student.academy,token,18);
@@ -85,57 +85,56 @@ int main(){
             strncpy(student.Class,token,6);
             student.Class[6]='\0';
         }
-        // è°ƒç”¨å‡½æ•°æ’å…¥é¡ºåºè¡¨
+        // µ÷ÓÃº¯Êı²åÈëË³Ğò±í
         ListInsert(studentSqlist,i,student);
         i++;
     }
     
 
-    // å…·ä½“çš„æ“ä½œ 
+    // ¾ßÌåµÄ²Ù×÷ 
     switch(choice){
-        //æŸ¥è¯¢å­¦ç”Ÿæ¨¡å—
+        //²éÑ¯Ñ§ÉúÄ£¿é
         case(1):{
-            // printf("ä½ é€‰æ‹©äº†1\n");
-            printf("1.è¾“å…¥1ä»¥å­¦å·æŸ¥è¯¢\n");
-            printf("1.è¾“å…¥2ä»¥å§“åæŸ¥è¯¢\n");
+            // printf("ÄãÑ¡ÔñÁË1\n");
+            printf("1.ÊäÈë1ÒÔÑ§ºÅ²éÑ¯\n");
+            printf("1.ÊäÈë2ÒÔĞÕÃû²éÑ¯\n");
             int choice1;
             scanf("%d",&choice1);
             switch (choice1){
             case(1):{
-                printf("ä½ é€‰æ‹©å­¦å·æŸ¥è¯¢\n");
-                printf("è¯·è¾“å…¥å­¦å·:\n");
+                printf("ÄãÑ¡ÔñÑ§ºÅ²éÑ¯\n");
+                printf("ÇëÊäÈëÑ§ºÅ:\n");
                 char id[20];
                 scanf("%s",id);
-                printf("ä½ è¾“å…¥çš„å­¦å·æ˜¯:%s\n",id);
+                printf("ÄãÊäÈëµÄÑ§ºÅÊÇ:%s\n",id);
                 Student student;
                 bool result;
                 int index;
                 result = searchStudentById(studentSqlist,id,student,index);
                 if(result){
-                    printf("æ‰¾åˆ°è¯¥å­¦ç”Ÿ:\n");
+                    printf("ÕÒµ½¸ÃÑ§Éú:\n");
                     showStudentInfo(student);
                 }else{
-                    printf("æ²¡æœ‰æ‰¾åˆ°è¯¥å­¦ç”Ÿ\n");
+                    printf("Ã»ÓĞÕÒµ½¸ÃÑ§Éú\n");
                 }
 
                 break;
             }
             case(2):{
-                printf("ä½ é€‰æ‹©å§“åæŸ¥è¯¢\n");
-                printf("è¯·è¾“å…¥å§“å:\n");
+                printf("ÄãÑ¡ÔñĞÕÃû²éÑ¯\n");
+                printf("ÇëÊäÈëĞÕÃû:\n");
                 char name[20];
-                fgets(name,20,stdin);
-                name[strcspn(name, "\n")] = '\0';
-                printf("ä½ è¾“å…¥çš„å§“åæ˜¯:%s\n",name);
+                scanf("%s",name);
+                printf("ÄãÊäÈëµÄĞÕÃûÊÇ:%s\n",name);
                 Student student;
                 bool result;
                 int index;
-                result = searchStudentById(studentSqlist,name,student,index);
+                result = searchStudentByName(studentSqlist,name,student,index);
                 if(result){
-                    printf("æ‰¾åˆ°è¯¥å­¦ç”Ÿ:\n");
+                    printf("ÕÒµ½¸ÃÑ§Éú:\n");
                     showStudentInfo(student);
                 }else{
-                    printf("æ²¡æœ‰æ‰¾åˆ°è¯¥å­¦ç”Ÿ\n");
+                    printf("Ã»ÓĞÕÒµ½¸ÃÑ§Éú\n");
                 }
                 break;
             }
@@ -151,40 +150,40 @@ int main(){
 
 
 
-        // ä¿®æ”¹å­¦ç”Ÿæ¨¡å—
+        // ĞŞ¸ÄÑ§ÉúÄ£¿é
         case(2):{
-            // printf("ä½ é€‰æ‹©äº†2\n");
-            printf("1.è¾“å…¥1ä¿®æ”¹å•ä¸ªå­¦ç”Ÿ\n");
-            printf("2.è¾“å…¥2ä»¥æ‰¹é‡ä¿®æ”¹\n");
+            // printf("ÄãÑ¡ÔñÁË2\n");
+            printf("1.ÊäÈë1ĞŞ¸Äµ¥¸öÑ§Éú\n");
+            printf("2.ÊäÈë2ÒÔÅúÁ¿ĞŞ¸Ä\n");
             int choice2;
             scanf("%d",&choice2);
             switch (choice2){
             case(1):{
-                printf("ä½ é€‰æ‹©ä¿®æ”¹å•ä¸ªå­¦ç”Ÿ\n");
-                printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹å­¦ç”Ÿçš„å­¦å·\n");
+                printf("ÄãÑ¡ÔñĞŞ¸Äµ¥¸öÑ§Éú\n");
+                printf("ÊäÈëÄãÏëĞŞ¸ÄÑ§ÉúµÄÑ§ºÅ\n");
                 char id[20];
                 scanf("%s",id);
                 Student student;
                 bool result;
                 int index;
-                //  æŸ¥è¯¢å­¦ç”Ÿç»“æœ
+                //  ²éÑ¯Ñ§Éú½á¹û
                 result = searchStudentById(studentSqlist,id,student,index);
                 if(result){
-                    printf("æ‰¾åˆ°è¯¥å­¦ç”Ÿ:\n");
+                    printf("ÕÒµ½¸ÃÑ§Éú:\n");
                     showStudentInfo(student);
                     printf("\n");
-                    printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„å­¦ç”Ÿä¿¡æ¯:\n");
-                    printf("è¾“å…¥1ä»¥ä¿®æ”¹å­¦é™¢\n");
-                    printf("è¾“å…¥2ä»¥ä¿®æ”¹å§“å:\n");
-                    printf("è¾“å…¥3ä»¥ä¿®æ”¹æ€§åˆ«:\n");
-                    printf("è¾“å…¥4ä»¥ä¿®æ”¹å¹´çº§:\n");
-                    printf("è¾“å…¥5ä»¥ä¿®æ”¹ä¸“ä¸š:\n");
-                    printf("è¾“å…¥6ä»¥ä¿®æ”¹ç­çº§:\n");
+                    printf("ÊäÈëÄãÏëĞŞ¸ÄµÄÑ§ÉúĞÅÏ¢:\n");
+                    printf("ÊäÈë1ÒÔĞŞ¸ÄÑ§Ôº\n");
+                    printf("ÊäÈë2ÒÔĞŞ¸ÄĞÕÃû:\n");
+                    printf("ÊäÈë3ÒÔĞŞ¸ÄĞÔ±ğ:\n");
+                    printf("ÊäÈë4ÒÔĞŞ¸ÄÄê¼¶:\n");
+                    printf("ÊäÈë5ÒÔĞŞ¸Ä×¨Òµ:\n");
+                    printf("ÊäÈë6ÒÔĞŞ¸Ä°à¼¶:\n");
                     int choice3;
                     scanf("%d",&choice3);
                     switch (choice3){
                     case(1):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„å­¦é™¢:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄÑ§Ôº:\n");
                         char academy[20];
                         scanf("%s",academy);
                         modifyStudentAcademy(student,academy);
@@ -193,7 +192,7 @@ int main(){
                     }
 
                     case(2):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„å§“å:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄĞÕÃû:\n");
                         char name[20];
                         scanf("%s",name);
                         modifyStudentName(student,name);
@@ -202,7 +201,7 @@ int main(){
                     }
 
                     case(3):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„æ€§åˆ«:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄĞÔ±ğ:\n");
                         char gender[20];
                         scanf("%s",gender);
                         modifyStudentGender(student,gender);
@@ -211,7 +210,7 @@ int main(){
                     }
 
                     case(4):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„å¹´çº§:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄÄê¼¶:\n");
                         char grade[20];
                         scanf("%s",grade);
                         modifyStudentGrade(student,grade);
@@ -220,15 +219,16 @@ int main(){
                     }
 
                     case(5):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„ä¸“ä¸š:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄ×¨Òµ:\n");
                         char major[20];
                         scanf("%s",major);
                         modifyStudentMajor(student,major);
+                        studentSqlist->data[index]=student;
                         break;
                     }
 
                     case(6):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„ç­çº§:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄ°à¼¶:\n");
                         char Class[20];
                         scanf("%s",Class);
                         modifyStudentClass(student,Class);
@@ -240,25 +240,25 @@ int main(){
                         break;
                     }
                 }else{
-                    printf("æ²¡æœ‰æ‰¾åˆ°è¯¥å­¦ç”Ÿ\n");
+                    printf("Ã»ÓĞÕÒµ½¸ÃÑ§Éú\n");
                     return 0;
                 }
                 
                 break;
             }
             case(2):{
-                printf("ä½ é€‰æ‹©æ‰¹é‡ä¿®æ”¹\n");
-                printf("è¾“å…¥1ä»¥æ‰¹é‡ä¿®æ”¹ä¸“ä¸š\n");
-                printf("è¾“å…¥2ä»¥æ‰¹é‡ä¿®æ”¹ç­çº§\n");
+                printf("ÄãÑ¡ÔñÅúÁ¿ĞŞ¸Ä\n");
+                printf("ÊäÈë1ÒÔÅúÁ¿ĞŞ¸Ä×¨Òµ\n");
+                printf("ÊäÈë2ÒÔÅúÁ¿ĞŞ¸Ä°à¼¶\n");
                 int choice4;
                 scanf("%d",&choice4);
                 switch(choice4){
                     case(1):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„ä¸“ä¸š:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄ×¨Òµ:\n");
                         char major[20];
                         scanf("%s",major);
-                        printf("ä½ æƒ³ä¿®æ”¹çš„ä¸“ä¸šæ˜¯:%s\n",major);
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹æˆçš„ä¸“ä¸š:\n");
+                        printf("ÄãÏëĞŞ¸ÄµÄ×¨ÒµÊÇ:%s\n",major);
+                        printf("ÊäÈëÄãÏëĞŞ¸Ä³ÉµÄ×¨Òµ:\n");
                         char newMajor[20];
                         scanf("%s",newMajor);
                         batchModifyStudentMajor(studentSqlist,major,newMajor);
@@ -266,11 +266,11 @@ int main(){
                     }
 
                     case(2):{
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹çš„ç­çº§:\n");
+                        printf("ÊäÈëÄãÏëĞŞ¸ÄµÄ°à¼¶:\n");
                         char Class[20];
                         scanf("%s",Class);
-                        printf("ä½ æƒ³ä¿®æ”¹çš„ç­çº§æ˜¯:%s\n",Class);
-                        printf("è¾“å…¥ä½ æƒ³ä¿®æ”¹æˆçš„ç­çº§:\n");
+                        printf("ÄãÏëĞŞ¸ÄµÄ°à¼¶ÊÇ:%s\n",Class);
+                        printf("ÊäÈëÄãÏëĞŞ¸Ä³ÉµÄ°à¼¶:\n");
                         char newClass[20];
                         scanf("%s",newClass);
                         batchModifyStudentClass(studentSqlist,Class,newClass);
@@ -287,13 +287,14 @@ int main(){
             break;
         }
 
-        //æ˜¾ç¤ºæ‰€æœ‰å­¦ç”Ÿä¿¡æ¯æ¨¡å—
+        //ÏÔÊ¾ËùÓĞÑ§ÉúĞÅÏ¢Ä£¿é
         case(3):{
+            printf("Ñ§Ôº\t\tÑ§ºÅ\t\tĞÕÃû\tĞÔ±ğ\tÑ§Ôº\t×¨Òµ\tÄê¼¶\n");
            DispList(studentSqlist);
         }
     }
-    //æœ€åå°†ä¿®æ”¹çš„ç»“æœå†™å…¥æ–‡ä»¶
-    FILE* file2 = fopen("D:\\HYH\\Desktop\\DataStruct\\students2.txt","w");
+    //×îºó½«ĞŞ¸ÄµÄ½á¹ûĞ´ÈëÎÄ¼ş
+    FILE* file2 = fopen(filepath,"w");
     writeStudentInfoIntoFile(studentSqlist,file2);
     DestroyList(studentSqlist);
     fclose(file);

@@ -78,7 +78,7 @@ bool ListDelete(StudentSqlist *&L,int i ,Student &e)
     return true;
 }
 
-// æ ¹æ®å­¦å·æŸ¥è¯¢å­¦ç”Ÿ
+// ÓÃÑ§ºÅ²éÑ¯Ñ§Éú
 bool searchStudentById(StudentSqlist *L,const char *id,Student &student,int &index){
     for(int i = 0;i < L->length;i++){
         if(strcmp(L->data[i].id,id)==0){
@@ -88,18 +88,19 @@ bool searchStudentById(StudentSqlist *L,const char *id,Student &student,int &ind
         }
     }
     return false;
-}// æ ¹æ®å§“åæŸ¥è¯¢å­¦ç”Ÿ
-bool searchStudentByName(StudentSqlist *L,const char *name,Student &student){
+}// ÓÃĞÕÃû²éÑ¯Ñ§Éú
+bool searchStudentByName(StudentSqlist *L,const char *name,Student &student,int &index){
     for(int i = 0;i < L->length;i++){
         if(strcmp(L->data[i].name,name)==0){
             student=L->data[i];
+            index=i;
             return true;
         }
     }
     return false;
 }
 
-// æ˜¾ç¤ºå­¦ç”Ÿæ‰€æœ‰ä¿¡æ¯
+// ÏÔÊ¾µ¥¸öÑ§ÉúËùÓĞĞÅÏ¢
 void showStudentInfo(Student student){
     printf("%s  ",student.academy);
     printf("%s  ",student.name);
@@ -110,43 +111,43 @@ void showStudentInfo(Student student){
     printf("%s  ",student.Class);
 }
 
-// ä¿®æ”¹å­¦ç”Ÿå­¦é™¢ä¿¡æ¯
+// ĞŞ¸ÄÑ§ÉúÑ§Ôº
 void modifyStudentAcademy(Student &student,char *academy){
     strcpy(student.academy,academy);
-    printf("ä¿®æ”¹æˆåŠŸ\n");
+    printf("ĞŞ¸Ä³É¹¦\n");
 }
 
-// ä¿®æ”¹å­¦ç”Ÿå§“åä¿¡æ¯
+// ĞŞ¸ÄÑ§ÉúĞÕÃû
 void modifyStudentName(Student &student,char *name){
     strcpy(student.name,name);
-    printf("ä¿®æ”¹æˆåŠŸ\n");
+    printf("ĞŞ¸Ä³É¹¦\n");
 }
 
-//ä¿®æ”¹å­¦ç”Ÿæ€§åˆ«ä¿¡æ¯
+// ĞŞ¸ÄÑ§ÉúĞÔ±ğ
 void modifyStudentGender(Student &student,char *gender){
     strcpy(student.gender,gender);
-    printf("ä¿®æ”¹æˆåŠŸ\n");
+    printf("ĞŞ¸Ä³É¹¦\n");
 }
 
-//ä¿®æ”¹å­¦ç”Ÿå¹´çº§ä¿¡æ¯
+//ĞŞ¸ÄÑ§ÉúÄê¼¶
 void modifyStudentGrade(Student &student,char *grade){
     strcpy(student.grade,grade);
-    printf("ä¿®æ”¹æˆåŠŸ\n");
+    printf("ĞŞ¸Ä³É¹¦\n");
 }
 
-//ä¿®æ”¹å­¦ç”Ÿä¸“ä¸šä¿¡æ¯
+//ĞŞ¸ÄÑ§Éú×¨Òµ
 void modifyStudentMajor(Student &student,char *major){
     strcpy(student.major,major);
-    printf("ä¿®æ”¹æˆåŠŸ\n");
+    printf("ĞŞ¸Ä³É¹¦\n");
 }
 
-// ä¿®æ”¹å­¦ç”Ÿç­çº§ä¿¡æ¯
+// ĞŞ¸ÄÑ§Éú°à¼¶
 void modifyStudentClass(Student &student,char *Class){
     strcpy(student.Class,Class);
-    printf("ä¿®æ”¹æˆåŠŸ\n");
+    printf("ĞŞ¸Ä³É¹¦\n");
 }
 
-// å°†ä¿®æ”¹çš„ä¿¡æ¯å†™å…¥æ–‡ä»¶
+// ½«ÄÚ´æÖĞµÄĞÅÏ¢Ğ´ÈëÎÄ¼ş
 void writeStudentInfoIntoFile(StudentSqlist *L,FILE *file){
     for(int i = 0;i < L->length;i++){
         fputs(L->data[i].academy,file);fputc(',',file);
@@ -159,7 +160,7 @@ void writeStudentInfoIntoFile(StudentSqlist *L,FILE *file){
     }
 }
 
-// æ‰¹é‡ä¿®æ”¹å­¦ç”Ÿä¸“ä¸šçš„å‡½æ•°
+// ÅúÁ¿ĞŞ¸ÄÑ§Éú×¨Òµ
 void batchModifyStudentMajor(StudentSqlist *L,char *oldMajor,char *newMajor){
     for(int i = 0;i < L->length;i++){
         if(strcmp(L->data[i].major,oldMajor)==0){
@@ -168,7 +169,7 @@ void batchModifyStudentMajor(StudentSqlist *L,char *oldMajor,char *newMajor){
     }
 }
 
-// æ‰¹é‡ä¿®æ”¹å­¦ç”Ÿç­çº§çš„å‡½æ•°
+// ÅúÁ¿ĞŞ¸ÄÑ§Éú°à¼¶
 void batchModifyStudentClass(StudentSqlist *L,char *oldClass,char *newClass){
     for(int i = 0;i < L->length;i++){
         if(strcmp(L->data[i].Class,oldClass)==0){
